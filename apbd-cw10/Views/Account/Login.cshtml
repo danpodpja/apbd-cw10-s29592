@@ -1,0 +1,20 @@
+@model apbd_cw10.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Logowanie";
+}
+
+<h1>Logowanie</h1>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-controller="Account" asp-action="Login" method="post" class="col-md-4">
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" class="form-control"/>
+    </div>
+    <button type="submit" class="btn btn-primary">Zaloguj się</button>
+</form>

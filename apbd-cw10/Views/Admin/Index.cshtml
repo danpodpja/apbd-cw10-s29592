@@ -1,0 +1,27 @@
+@model List<AppUser>
+@{
+    ViewData["Title"] = "Admin";
+}
+
+<h1>Panel administracyjny</h1>
+<p>Ta strona jest dostępna tylko dla roli Admin.</p>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Email</th>
+        <th>Rola</th>
+        <th>Utworzono</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.Email</td>
+            <td>@user.Role</td>
+            <td>@user.CreatedAt.ToLocalTime()</td>
+        </tr>
+    }
+    </tbody>
+</table>

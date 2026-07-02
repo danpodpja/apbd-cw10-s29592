@@ -1,0 +1,40 @@
+@model List<UserNote>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Twój prywatny panel</h1>
+<p>Zalogowano jako: @User.Identity!.Name</p>
+
+<h2>Dodaj notatkę</h2>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<form asp-controller="Dashboard" asp-action="AddNote" method="post" class="col-md-6 mb-4">
+    <div class="mb-3">
+        <label class="form-label">Tytuł</label>
+        <input name="Title" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Treść</label>
+        <textarea name="Content" class="form-control"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Dodaj notatkę</button>
+</form>
+
+<h2>Twoje notatki</h2>
+@if (!Model.Any())
+{
+    <p>Nie masz jeszcze żadnych notatek.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var note in Model)
+        {
+            <li class="list-group-item">
+                <strong>@note.Title</strong>
+                <div>@note.Content</div>
+                <small class="text-muted">@note.CreatedAt.ToLocalTime()</small>
+            </li>
+        }
+    </ul>
+}
